@@ -1,0 +1,51 @@
+# ========================
+# SENSITIVE — NEVER COMMIT
+# ========================
+# Firebase config (contains API keys)
+app/google-services.json
+# Signing keystores
+*.jks
+*.keystore
+# Local secrets / API keys
+secrets.properties
+api_keys.properties
+local.env
+.env
+
+# ========================
+# ANDROID BUILD OUTPUTS
+# ========================
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+
+# ========================
+# GRADLE
+# ========================
+.gradle/
+gradle-wrapper.jar
+# Keep gradle-wrapper.properties (needed to build)
+!gradle/wrapper/gradle-wrapper.properties
+
+# ========================
+# LOCAL MACHINE CONFIG
+# ========================
+local.properties
+*.iml
+
+# ========================
+# IDE
+# ========================
+.idea/
+*.DS_Store
+.vscode/
+
+# ========================
+# LOGS / TEMP
+# ========================
+build_output.log
+generate_audio.py
+*.log
+*.hprof

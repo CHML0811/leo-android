@@ -1,0 +1,61 @@
+# Leo Android App — Cursor Rules
+
+## Project Overview
+This is a native **Android** app built in **Kotlin + Jetpack Compose**.
+- **Package:** `com.leo.app`
+- **Min SDK:** 26 | **Target SDK:** 34
+- **Architecture:** Single-activity, Jetpack Compose screens, Room DB + Firestore sync
+
+## Design Rules (STRICT — never break these)
+- **Color palette:** Black (`#000000`) background ONLY. White and grays (#111 → #EEEEEE) for all elements.
+- **NO color** — not even accent colors. Zero. Pure monochromatic.
+- **Typography:** Large, spaced out, uppercase for labels. FontWeight.Bold for titles.
+- **No rounded corners** — hard edges only.
+
+## Architecture Rules
+- All UI lives in `app/src/main/java/com/leo/app/ui/`
+- All services/data logic in `app/src/main/java/com/leo/app/services/`
+- Data models & Room entities in `app/src/main/java/com/leo/app/models/`
+- Scheduler logic: `app/src/main/java/com/leo/app/scheduler/LeoScheduler.kt`
+
+## Feature Modules
+| Module | Status | Notes |
+|--------|--------|-------|
+| V1.0 Spine | ✅ Done | Scheduler, Room DB, Firestore sync, Plan/LockIn/Recover/Sleep screens |
+| V1.1 Music | ✅ Done | AudioPlayerService, 4 sound banks (EDM, Classical, Ambient, 528Hz) |
+| V1.2 Podcasts | ✅ Done | PodcastScreen, ElevenLabsClient mock |
+| V1.3 Body Deep | ✅ Done | RecipeGenerator, ExerciseScreen with AI B&W visuals |
+| V1.4 Curriculum | ✅ Done | CurriculumService, RecoverScreen knowledge cards |
+
+## Key Files to Know
+- `MainActivity.kt` — Navigation host, all screen routes
+- `LeoScheduler.kt` — Deterministic scheduler, NEVER add colors here
+- `AudioPlayerService.kt` — ExoPlayer wrapper with `playRawResource()` for local assets
+- `ElevenLabsClient.kt` — Swap the mock URL with your real ElevenLabs API key here
+- `CurriculumService.kt` — Swap mock with Gemini API for real first-principles decomposition
+- `RecipeGenerator.kt` — Swap mock with Gemini API for real recipe generation
+
+## API Keys (Not Committed — Add Locally)
+Create a `secrets.properties` file in the project root (it's gitignored):
+```
+ELEVENLABS_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here
+FIREBASE_APP_ID=from_google-services.json
+```
+Then add `google-services.json` from Firebase Console into `app/`.
+
+## Build Instructions
+```bash
+# Requires Java 17
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+./gradlew assembleDebug    # Debug APK
+./gradlew assembleRelease  # Release APK (needs signing config)
+```
+
+## Next Upgrade Priorities
+1. Wire real ElevenLabs API key into `ElevenLabsClient.kt`
+2. Wire real Gemini API key into `CurriculumService.kt` and `RecipeGenerator.kt`
+3. Add real `google-services.json` from Firebase Console
+4. Create signing keystore for Play Store release build
+5. Add ViewModel layer between UI and data (MVVM refactor)
+6. Add Hilt dependency injection
